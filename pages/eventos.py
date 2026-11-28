@@ -3,9 +3,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Eventos - Luján de Cuyo",
-    page_icon="logo.jpg",
-    layout="wide"
+    page_title="Eventos - Luján de Cuyo", page_icon="logo.jpg", layout="wide"
 )
 
 # Paleta Peachy Key Lime Pie
@@ -119,6 +117,15 @@ else:
         )
         st.write(f"Dónde: {fila['Distrito']}")
         st.write(f"Para: {fila['TipoPublico']}")
+
+        # Campo Contacto agregado
+        if (
+            "Contacto" in fila
+            and pd.notna(fila["Contacto"])
+            and str(fila["Contacto"]).strip() != ""
+        ):
+          st.write(f"Contacto: {fila['Contacto']}")
+
         if fila["ConCosto"] == "Si":
           st.write(f"Costo: {fila['Precio']}")
         else:
